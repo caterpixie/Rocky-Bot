@@ -40,7 +40,8 @@ from art import (
     art_group,
     set_bot as set_art_bot,
     ArtPanelView,
-) 
+    WritingPanelView,
+)
 from moddinghelp import (
     modhelp_group,
     set_bot as set_modhelp_bot,
@@ -136,6 +137,7 @@ class Client(commands.Bot):
         self.add_view(ConfessionInteractionView(self))
         self.add_view(MenuView())
         self.add_view(ArtPanelView())
+        self.add_view(WritingPanelView())
         register_qotd_views(self)
         register_birthday_views(self)
 
