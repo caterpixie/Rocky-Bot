@@ -245,7 +245,7 @@ async def send_writing_embed(
         embed.add_field(name="Summary", value=summary[:1024], inline=False)
 
     if text:
-        if _looks_like_url(text):
+        if _looks_like_url(text) and len(text) <= 1024 and not any(c.isspace() for c in text):
             embed.add_field(name="Link", value=text, inline=False)
         else:
             embed.description = text[:4096]
